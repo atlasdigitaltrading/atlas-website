@@ -99,6 +99,15 @@ export function Subscribe({
             </form>
           )}
         </div>
+        {state !== "done" ? (
+          <p className="mb-0 mt-3 text-[11px] leading-relaxed text-atlas-gray-darker md:text-right">
+            You can unsubscribe at any time. See our{" "}
+            <a href="/privacy" className="text-atlas-gray underline-offset-2 hover:text-atlas-accent hover:underline">
+              Privacy Policy
+            </a>
+            .
+          </p>
+        ) : null}
         {state === "error" ? (
           <p className="mb-0 mt-3 text-xs text-atlas-red">
             Something went wrong. Please try again.

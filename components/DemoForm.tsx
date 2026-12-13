@@ -354,6 +354,14 @@ export function DemoForm() {
             <p className="mb-0 mt-3.5 text-center text-[11px] text-atlas-gray-darker">
               We&apos;ll respond within 24 hours. No spam, no sales automation.
             </p>
+            <p className="mb-0 mt-2 text-center text-[11px] leading-relaxed text-atlas-gray-darker">
+              By submitting, you agree to Atlas contacting you about this
+              request. See our{" "}
+              <a href="/privacy" className="text-atlas-gray underline-offset-2 hover:text-atlas-accent hover:underline">
+                Privacy Policy
+              </a>
+              .
+            </p>
           </div>
         )}
       </div>

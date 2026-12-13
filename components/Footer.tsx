@@ -53,8 +53,17 @@ export function Footer() {
             Contact
           </a>
         </div>
-        <div className="text-[11px] text-atlas-gray-darker">
-          © 2026 Atlas Digital Markets, Inc. All rights reserved.
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-atlas-gray-darker">
+          <span>© 2026 Atlas Digital Markets, Inc. All rights reserved.</span>
+          {/* Legal links. Add Terms of Use here when that page exists. */}
+          <nav aria-label="Legal" className="flex gap-4">
+            <a
+              href="/privacy"
+              className="text-atlas-gray-darker no-underline transition-colors hover:text-atlas-accent"
+            >
+              Privacy Policy
+            </a>
+          </nav>
         </div>
       </div>
     </footer>
