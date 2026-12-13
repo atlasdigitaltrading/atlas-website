@@ -9,7 +9,7 @@ import { DiagramPanel } from "@/components/DiagramPanel";
 export const metadata: Metadata = {
   title: "Atlas Infrastructure: White-Label Execution and TCA | Atlas Digital Markets",
   description:
-    "Add digital assets to your trading platform, OMS/EMS, or brokerage without building the stack: white-labeled, non-custodial execution over FIX 4.4 or REST, or Atlas engines deployed beneath your OMS. Execution reports, drop-copy and position feeds into your own risk layer.",
+    "Add new markets and best-execution evidence to your trading platform, OMS/EMS, or custody offering without building the stack: digital assets, tokenized instruments and prediction markets through one more FIX destination, or Atlas engines deployed beneath your OMS. White-labeled, non-custodial and non-exclusive.",
   alternates: { canonical: "/atlas-infrastructure" },
   openGraph: {
     images: [{ url: "/og/og-atlas-infrastructure-v2.png", width: 1200, height: 630 }],
@@ -22,30 +22,30 @@ const GREEN = "#22c55e";
 
 const PILLARS = [
   {
-    t: "Digital assets inside your front ends",
-    d: "Your clients trade crypto in the applications they already use. No second platform, no separate login, no order flow walking out the door to a crypto-native competitor.",
+    t: "Trading platforms and OMS vendors",
+    d: "New asset classes behind your front end. Your clients trade digital assets, tokenized instruments and prediction markets in the applications they already use, with pre-trade cost and post-trade TCA on every order.",
+  },
+  {
+    t: "Custody and technology providers",
+    d: "Execution and evidence on top of your custody. Atlas adds routing across venues, algorithms and RFQ, and the best-execution evidence a bank's board and examiners ask for. Assets stay in your custody at all times.",
   },
   {
     t: "Your risk layer, activated",
-    d: "Drop-copy and position feeds give your existing risk and margin systems a native digital-asset execution source, in the same risk view as everything else your clients trade.",
-  },
-  {
-    t: "Execution intelligence on every order",
-    d: "Pre-trade cost forecasts and post-trade TCA on every order routed through Atlas: the measurement layer institutional clients, allocators, and regulators increasingly expect.",
+    d: "Execution reports, drop copy and positions flow into your existing OMS and risk systems. Your OMS keeps pre-trade risk, buying power, positions, and books and records.",
   },
   {
     t: "Your brand, your clients, no custody",
-    d: "White-label by design; you own the client relationship and the pricing. Atlas is pure agency: assets remain with the client's own venue and custody relationships at all times.",
+    d: "White-label by design: you own the client relationship and the pricing. Atlas is non-custodial and the partnership is non-exclusive.",
   },
 ];
 
 const COMPARE: [string, string, string][] = [
   ["Where the engine runs", "Atlas-hosted, outside the partner perimeter", "Deployed inside the partner's environment, no outbound egress required"],
-  ["Order path", "Partner OMS sends digital-asset orders to Atlas over FIX 4.4 or REST; Atlas executes and reports back", "Partner OMS calls the Atlas engine for routing and algorithm decisions; the OMS keeps the order and its own exchange managers"],
-  ["Venue connectivity", "Atlas's own connectivity to 16+ digital-asset venues", "The partner's exchange managers; Atlas supplies digital-asset connectivity where the partner has none"],
+  ["Order path", "Partner OMS sends orders for newer markets to Atlas over FIX 4.4 or REST; Atlas executes and reports back", "Partner OMS calls the Atlas engine for routing and algorithm decisions; the OMS keeps the order and its own exchange managers"],
+  ["Venue connectivity", "Atlas's own connectivity to the major digital-asset, tokenized-instrument and prediction-market venues", "The partner's exchange managers; Atlas supplies newer-market connectivity where the partner has none"],
   ["Measurement", "Pre-trade cost and post-trade TCA on orders routed through Atlas", "A separate TCA engine measuring the OMS's full order history, every asset class it carries, rendered in the partner's own portal"],
   ["Time to first order", "Certification sandbox to production enablement; weeks, not quarters", "A joint engineering track with a shared roadmap; sequenced by product area"],
-  ["Best for", "Platforms adding digital assets with minimal change to the existing stack", "Multi-asset platforms making Atlas the execution and measurement brain of their OMS"],
+  ["Best for", "Platforms and custodians adding newer markets with minimal change to the existing stack", "Multi-asset platforms making Atlas the execution and measurement brain of their OMS"],
 ];
 
 const PATH = [
@@ -54,7 +54,7 @@ const PATH = [
     d: "Architecture, integration surfaces, and segment demand, worked through with your product and engineering leads. Not a sales demo. The session settles which option fits.",
   },
   {
-    t: "Certification sandbox or pilot",
+    t: "FIX certification sandbox or pilot",
     d: "Option A: your test OMS session certified against the Atlas FIX 4.4 acceptor, routing to live books on simulation venues, with execution reports, drop-copy, and a position feed into your risk system. Option B: the TCA engine on a slice of your own order history, then the execution engine.",
   },
   {
@@ -74,23 +74,20 @@ export default function AtlasInfrastructurePage() {
         <div className="mx-auto max-w-[1180px]">
           {/* hero */}
           <div className="mb-12 max-w-[820px]">
-            <SectionLabel>Atlas Infrastructure · Powered by Atlas · For Trading Platforms and Vendors</SectionLabel>
+            <SectionLabel>Atlas Infrastructure · Powered by Atlas · For Platforms and Custody Providers</SectionLabel>
             <h1 className="font-display m-0 text-[clamp(30px,4.5vw,50px)] font-extrabold leading-[1.08] tracking-tight">
-              Add digital assets.
+              Add new markets and best-execution evidence.
               <br />
               <span style={{ color: GREEN }}>Keep your platform.</span>
             </h1>
             <p className="mb-0 mt-5 max-w-[700px] text-[15.5px] leading-relaxed text-atlas-gray">
-              Within the past year, Interactive Brokers, Morgan Stanley, and
-              Schwab all switched on embedded crypto trading, and platforms that
-              cannot offer digital assets are watching order flow route around
-              them. Building the capability in-house means venue connectivity,
-              a market-data plant, routing, algorithms, analytics, and 24/7
-              operations: a multi-year build a long way from your core product.
-              Atlas Infrastructure delivers it as infrastructure: your platform
-              stays as it is, white-labeled under your brand, and Atlas
-              becomes the execution destination for one more asset class,
-              non-custodial end to end.
+              Atlas connects to your platform as one more FIX destination.
+              Your stack stays as it is. Orders for digital assets, tokenized
+              instruments and prediction markets go to the Atlas engine, which
+              routes them across its venues and returns execution reports, drop
+              copy and positions to your OMS and risk systems. Every order is
+              measured. White-labeled under your brand, non-custodial end to
+              end, and non-exclusive.
             </p>
           </div>
 
@@ -131,19 +128,19 @@ export default function AtlasInfrastructurePage() {
                     Atlas as an execution destination over FIX 4.4
                   </h3>
                   <p className="mb-0 mt-2 text-[13.5px] leading-relaxed text-atlas-gray">
-                    The partner stack is unchanged. The OMS sends digital-asset
-                    orders to the Atlas-hosted engine over FIX 4.4 or REST; Atlas
+                    The partner stack is unchanged. The OMS sends orders for
+                    newer markets to the Atlas-hosted engine over FIX 4.4 or REST; Atlas
                     routes to its own venue connectivity; execution reports,
                     drop-copy, and position feeds return to the partner&rsquo;s
                     OMS and risk layer. Fastest path to a first order.
                   </p>
                 </div>
                 <DiagramPanel
-                  src="/diagrams/integration-option-a.png"
-                  alt="Option A integration: the partner platform's front ends, OMS, risk and margin layer and existing venues stay unchanged; digital-asset orders cross to the Atlas-hosted execution engine over FIX 4.4, REST or WS, which routes to 16+ CEX and DEX venues, with execution reports, drop-copy and a position feed returning to the partner's OMS"
-                  caption="Option A: your stack untouched; only digital-asset orders cross the boundary, and assets stay with the client's own venue and custody relationships"
-                  width={1439}
-                  height={567}
+                  src="/diagrams/integration-option-a-v2.png"
+                  alt="Option A integration: front ends send orders to the partner OMS, which keeps routing to its existing venues; orders for newer markets go from the OMS to the Atlas execution engine over FIX 4.4, REST or WS; Atlas routes them to digital-asset, tokenized-instrument and prediction-market venues, works with the client's own custody and venue accounts, and returns execution reports, drop copy and positions to the OMS"
+                  caption="Option A: your stack untouched; only orders for newer markets cross the boundary, and assets stay with the client or its custodian"
+                  width={1440}
+                  height={620}
                 />
               </div>
 

@@ -11,14 +11,12 @@ const segs = [
     blurb:
       "Desks for whom execution quality is a measurable P&L line.",
     list: [
-      "Crypto Hedge Funds",
-      "Crypto Asset Managers",
-      "ETF Issuers",
-      "Wealth Management Firms",
-      "Family Offices",
-      "Crypto VCs and Foundations",
-      "Token Holders & Projects",
+      "Hedge Funds",
+      "Asset Managers",
       "Proprietary Trading Firms",
+      "Family Offices",
+      "Wealth Management Firms",
+      "ETF Issuers",
       "Market Makers",
     ],
   },
@@ -30,7 +28,7 @@ const segs = [
     blurb:
       "Desks that quote clients, manage inventory, and cover in the market.",
     list: [
-      "Crypto Brokers",
+      "Broker-Dealers",
       "OTC Desks",
       "Agency Trading Desks",
       "Banks",
@@ -39,18 +37,18 @@ const segs = [
     ],
   },
   {
-    title: "Incumbent OEMS",
+    title: "Best Execution",
     product: "Atlas TCA",
     href: "/atlas-tca",
     color: "#a78bfa",
     blurb:
-      "Desks keeping the system they run and wanting an independent scorecard on it.",
+      "Firms keeping the system they run and wanting independent evidence of execution quality.",
     list: [
-      "Desks on a Third-Party OEMS",
-      "Compliance & Best-Execution Teams",
+      "Broker-Dealers",
+      "Best-Execution Committees",
+      "Desks Keeping Their OMS",
+      "Compliance Teams",
       "Allocators & Investment Committees",
-      "Broker & Platform Operations",
-      "Equities Desks Adding Digital Assets",
     ],
   },
   {
@@ -63,11 +61,9 @@ const segs = [
     list: [
       "Trading Platforms",
       "OMS/EMS Vendors",
-      "Brokerages Adding Crypto",
+      "Custody & Technology Providers",
+      "Brokerages Adding New Markets",
       "FinTechs & Neobrokers",
-      "Payment Service Providers",
-      "Custodians",
-      "Tier-3 Exchanges",
     ],
   },
 ];

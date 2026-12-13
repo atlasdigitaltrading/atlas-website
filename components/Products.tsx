@@ -12,11 +12,11 @@ const products = [
     tagline:
       "The broker-neutral order and execution management system for hedge funds, asset managers, and proprietary trading firms.",
     features: [
-      "Smart order routing across 16+ CEX and DEX venues with three aggression modes",
+      "Smart order routing across all major CEX and DEX venues with three aggression modes",
       "Eight execution algorithms plus RFQ for block liquidity and direct-to-broker routing",
       "Pre-trade cost decomposition and post-trade TCA, calibrated to your own fills",
-      "Spot, perpetuals, options, prediction markets, and tokenized stocks on one ticket",
-      "Pure agency, optional self-custody, every routing decision logged and replayable",
+      "Spot, perpetuals, options, prediction markets, and tokenized instruments on one ticket",
+      "Agency-only, keys that trade and cannot withdraw, every routing decision logged and replayable",
     ],
     cta: "Explore AtlasX",
     href: "/atlasx",
@@ -26,7 +26,7 @@ const products = [
     eyebrow: "Sell-Side Broker OMS/EMS",
     color: "#06b6d4",
     tagline:
-      "The broker workbench for crypto desks and OTC dealers: client flow from quote to cover, in a system you operate yourself.",
+      "The workbench for brokers, OTC dealers and digital-asset desks: client flow from quote to cover, in a system you operate yourself.",
     features: [
       "Rules engine: in-policy flow auto-executes at tiered prices, the rest holds for the desk",
       "Internal crossing with the residual covered on the broker's own keys",
@@ -58,9 +58,9 @@ const products = [
     eyebrow: "Powered by Atlas · Platforms & Vendors",
     color: "#22c55e",
     tagline:
-      "White-labeled execution and TCA behind trading platforms, OMS/EMS vendors, and brokerages adding a new asset class.",
+      "White-labeled execution and TCA behind trading platforms, OMS/EMS vendors, and custody providers adding new markets.",
     features: [
-      "Your clients trade digital assets inside the front ends they already use",
+      "Your clients trade digital assets, tokenized instruments, and prediction markets inside the front ends they already use",
       "Loosely coupled over FIX 4.4 or REST, or Atlas engines deployed beneath your OMS",
       "Execution reports, drop-copy, and position feeds into your existing risk layer",
       "Pre-trade forecasts and post-trade TCA on every order routed through Atlas",

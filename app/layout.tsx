@@ -18,7 +18,7 @@ const dmSans = DM_Sans({
 const siteTitle =
   "Atlas Digital Markets | Execution Intelligence for Institutional Trading";
 const siteDescription =
-  "Execution intelligence for institutional trading: equities, options, digital assets, tokenized stocks and prediction markets on one engine. AtlasX for the buy side, Atlas DESK for the sell side, Atlas TCA as standalone measurement, and Atlas Infrastructure behind partner platforms. Models that calibrate to each firm's own execution flow, so execution gets better the more you trade.";
+  "Execution intelligence for institutional trading, in traditional markets (equities, options, futures) and newer markets (digital assets, prediction markets, tokenized instruments) on one engine. Atlas measures what every trade really costs, proves best execution on each firm's own fills, and uses that to route the next trade better. AtlasX for the buy side, Atlas DESK for the sell side, Atlas TCA as standalone measurement, and Atlas Infrastructure behind partner platforms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://atlasdigitaltrading.com"),
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og/og-home-v4.png",
+        url: "/og/og-home-v5.png",
         width: 1200,
         height: 630,
         alt: "Atlas Digital Markets: execution intelligence for institutional trading. AtlasX, Atlas DESK, Atlas TCA, Atlas Infrastructure",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     images: {
-      url: "/og/og-home-v4.png",
+      url: "/og/og-home-v5.png",
       width: 1200,
       height: 630,
       alt: "Atlas Digital Markets: execution intelligence for institutional trading. AtlasX, Atlas DESK, Atlas TCA, Atlas Infrastructure",

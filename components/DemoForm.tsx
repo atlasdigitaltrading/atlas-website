@@ -25,7 +25,8 @@ const BUSINESS_TYPES: { group: string; options: string[] }[] = [
   {
     group: "Sell Side",
     options: [
-      "Crypto Broker",
+      "Broker-Dealer",
+      "Digital Asset Broker",
       "OTC Desk",
       "Agency Trading Desk",
       "Bank",
@@ -90,16 +91,21 @@ export function DemoForm() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // Event/referral context: ?ref=token2049 in the URL, or the "atlas:ref"
-  // event the TOKEN2049 banner fires, pre-fills the message so the request
+  // Referral context: ?ref=scorecard in the URL (from the Scorecard
+  // section), or an "atlas:ref" window event, pre-fills the request so it
   // arrives tagged. Only fills an empty message; never overwrites typing.
   useEffect(() => {
     const apply = (ref: string | null) => {
-      if (ref !== "token2049") return;
+      if (ref !== "scorecard") return;
       setForm((f) =>
         f.message
           ? f
-          : { ...f, message: "I'd like to meet at TOKEN2049 Singapore (7 to 8 October). " }
+          : { ...f, message: "Please send me the order form for the Execution Quality Scorecard. " }
+      );
+      setProducts((prev) =>
+        prev.includes("Execution Quality Scorecard")
+          ? prev
+          : [...prev, "Execution Quality Scorecard"],
       );
     };
     try {
@@ -163,7 +169,7 @@ export function DemoForm() {
           <SectionLabel>Get Started</SectionLabel>
           <SectionHeading center>Book a demo</SectionHeading>
           <p className="mt-3.5 text-base leading-relaxed text-atlas-gray">
-            See how Atlas can transform your digital asset execution.
+            See how Atlas measures and improves your execution, in traditional and digital markets.
           </p>
         </div>
 

@@ -9,7 +9,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 export const metadata: Metadata = {
   title: "AtlasX: Buy-Side OEMS | Atlas Digital Markets",
   description:
-    "The institutional OEMS whose trading models calibrate to each firm's own execution flow. Smart order routing, execution algorithms, RFQ, and pre/post-trade analytics across spot, perps, and options.",
+    "The institutional OEMS whose trading models calibrate to each firm's own execution flow. Smart order routing, execution algorithms, RFQ, and pre/post-trade analytics across spot, perpetuals, options, tokenized instruments, and prediction markets.",
   alternates: { canonical: "/atlasx" },
   openGraph: {
     images: [{ url: "/og/og-atlasx-v2.png", width: 1200, height: 630 }],
@@ -117,7 +117,7 @@ export default function AtlasXPage() {
                   Implementation Shortfall, Arrival, Liquidity Seeker, Iceberg,
                   Pegged and others), plus RFQ for block liquidity, and direct-to-broker
                   routing into the Atlas DESK network. Spot, perpetuals, and options,
-                  with prediction markets and tokenized stocks on the same ticket.
+                  with prediction markets and tokenized instruments on the same ticket.
                 </p>
               </div>
             </div>

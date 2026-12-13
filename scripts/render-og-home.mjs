@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders scripts/og-home.html to public/og/og-home-v4.png at 1200x630.
+// Renders scripts/og-home.html to public/og/og-home-v5.png at 1200x630.
 // Needs Google Chrome and a network connection (Google Fonts).
 // Uses puppeteer-core if resolvable, else plain Chrome headless.
 import { execFileSync } from "node:child_process";
@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const html = pathToFileURL(join(root, "scripts", "og-home.html")).href;
-const out = process.argv[2] ?? join(root, "public", "og", "og-home-v4.png");
+const out = process.argv[2] ?? join(root, "public", "og", "og-home-v5.png");
 const chrome =
   process.env.CHROME_PATH ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

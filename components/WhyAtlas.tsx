@@ -51,7 +51,7 @@ const diffs = [
   },
   {
     t: "Venue-Agnostic Smart Routing",
-    d: "Not tied to any single exchange or liquidity pool. Atlas routes across 16+ CEXs and DEXs, scoring venues in real-time on fill probability, latency, fees, and market impact.",
+    d: "Not tied to any single exchange or liquidity pool. Atlas routes across all major CEXs and DEXs, scoring venues in real-time on fill probability, latency, fees, and market impact.",
   },
   {
     t: "Modular Architecture",
