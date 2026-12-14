@@ -47,7 +47,8 @@ export function Hero() {
           >
             <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-atlas-accent" />
             <span className="min-w-0 truncate">
-              Live webinar<span className="hidden sm:inline"> with {EVENT.cohost}</span> · {EVENT.short}
+              <span className="sm:hidden">Webinar · Dec 15, 4:30 pm ET</span>
+              <span className="hidden sm:inline">Live webinar with {EVENT.cohost} · {EVENT.short}</span>
             </span>
             <span className="flex-shrink-0">
               · <span className="hidden sm:inline">Reserve your spot</span><span className="sm:hidden">Register</span> →
