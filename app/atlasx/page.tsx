@@ -191,19 +191,17 @@ export default function AtlasXPage() {
               <h2 className="font-display m-0 text-2xl font-bold">Classical, explainable machine learning in the execution path</h2>
               <p className="mb-0 mt-3 text-[14px] leading-relaxed text-atlas-gray">
                 Every model decision can be attributed, as institutional
-                compliance requires. At the core is a displayed-liquidity
-                factor: Atlas learns from your own fills how each venue&rsquo;s
-                displayed depth relates to what your flow can actually execute.
-                The longer a firm runs on Atlas, the sharper its forecasts get,
-                and that history stays with the firm.
+                compliance requires. The longer a firm runs on Atlas, the
+                sharper its forecasts get, and that history stays with the
+                firm.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                ["Phase 1 · Live", "Firm-specific ML calibration", "Residual learning, online coefficient fitting and learned venue ranking, in production."],
-                ["Phase 2 · 2027", "Microstructure intelligence", "Toxicity and adverse-selection detection, and market-regime classification."],
-                ["Phase 3 · 2027", "Predictive execution", "Forward-looking volatility, volume, liquidity and depth forecasts feeding the router and the algorithms."],
-                ["Phase 4 · 2027", "Agentic AI advisory", "Natural-language TCA narratives, a pre-trade strategy advisor and anomaly explanation. The AI recommends and the trader decides."],
+                ["Live", "Firm-specific ML calibration", "Models that learn from each firm's own fills, in production."],
+                ["Next", "Microstructure intelligence", "Toxicity and adverse-selection detection, and market-regime classification."],
+                ["Next", "Predictive execution", "Forward-looking volatility, volume, liquidity and depth forecasts feeding the router and the algorithms."],
+                ["Later", "Agentic AI advisory", "Natural-language TCA narratives, a pre-trade strategy advisor and anomaly explanation. The AI recommends and the trader decides."],
               ].map(([k, t, d], i) => (
                 <div key={t} className={`rounded-[14px] border bg-atlas-card p-5 ${i === 0 ? "border-atlas-accent/50" : "border-atlas-border"}`}>
                   <div className={`mb-2 text-[11px] font-bold uppercase tracking-[0.12em] ${i === 0 ? "text-atlas-green" : "text-atlas-accent"}`}>{k}</div>
@@ -273,9 +271,6 @@ export default function AtlasXPage() {
               </div>
             ))}
           </section>
-          <p className="-mt-10 mb-16 text-[12.5px] text-atlas-gray-dark">
-            Architecture: AWS, TimescaleDB, PostgreSQL, Redis and RabbitMQ. Event-sourced, with full audit replay.
-          </p>
 
           {/* CTA */}
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-atlas-border bg-atlas-card px-7 py-6">
