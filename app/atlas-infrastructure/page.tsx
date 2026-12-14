@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { Footer } from "@/components/Footer";
 import { SectionLabel } from "@/components/SectionLabel";
 import { DiagramPanel } from "@/components/DiagramPanel";
@@ -41,8 +40,8 @@ const PILLARS = [
 
 const COMPARE: [string, string, string][] = [
   ["Where the engine runs", "Atlas-hosted, outside the partner perimeter", "Deployed inside the partner's environment, no outbound egress required"],
-  ["Order path", "Partner OMS sends orders for newer markets to Atlas over FIX 4.4 or REST; Atlas executes and reports back", "Partner OMS calls the Atlas engine for routing and algorithm decisions; the OMS keeps the order and its own exchange managers"],
-  ["Venue connectivity", "Atlas's own connectivity to the major digital-asset, tokenized-instrument and prediction-market venues", "The partner's exchange managers; Atlas supplies newer-market connectivity where the partner has none"],
+  ["Order path", "Partner OMS sends orders for newer markets to Atlas over FIX 4.4 or REST; Atlas executes and reports back", "Partner OMS delegates routing and algorithm decisions to Atlas and keeps the order"],
+  ["Venue connectivity", "Atlas's own connectivity to the major digital-asset, tokenized-instrument and prediction-market venues", "The partner's existing connectivity; Atlas supplies newer-market connectivity where the partner has none"],
   ["Measurement", "Pre-trade cost and post-trade TCA on orders routed through Atlas", "A separate TCA engine measuring the OMS's full order history, every asset class it carries, rendered in the partner's own portal"],
   ["Time to first order", "Certification sandbox to production enablement; weeks, not quarters", "A joint engineering track with a shared roadmap; sequenced by product area"],
   ["Best for", "Platforms and custodians adding newer markets with minimal change to the existing stack", "Multi-asset platforms making Atlas the execution and measurement brain of their OMS"],
@@ -67,9 +66,7 @@ export default function AtlasInfrastructurePage() {
   return (
     <div className="min-h-screen bg-atlas-bg text-atlas-white">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <main className="px-[clamp(16px,4vw,56px)] pb-16 pt-12">
         <div className="mx-auto max-w-[1180px]">
           {/* hero */}
@@ -155,18 +152,17 @@ export default function AtlasInfrastructurePage() {
                     Atlas engines deployed inside your environment, beneath the OMS
                   </h3>
                   <p className="mb-0 mt-2 text-[13.5px] leading-relaxed text-atlas-gray">
-                    The Atlas execution engine and TCA engine run inside the
-                    partner&rsquo;s environment. The OMS delegates routing and
-                    algorithm decisions over one bidirectional link and keeps its
-                    own exchange managers; the TCA engine measures the
-                    OMS&rsquo;s own order history from a scheduled warehouse
-                    extract and serves results over REST into the partner&rsquo;s
-                    portal. Nothing leaves your perimeter.
+                    The Atlas execution and TCA engines run inside the
+                    partner&rsquo;s environment, beneath the OMS. The OMS keeps
+                    the order and delegates routing and algorithm decisions to
+                    Atlas, and the TCA engine measures the OMS&rsquo;s full order
+                    history inside the partner&rsquo;s own portal. Nothing
+                    leaves your perimeter.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {[
-                    ["Your OMS keeps the order", "Routing and algorithm decisions are delegated; the OMS keeps its order state, its exchange managers, and its venue connectivity."],
+                    ["Your OMS keeps the order", "Routing and algorithm decisions are delegated; the OMS keeps its order state and its venue connectivity."],
                     ["Both engines run inside", "Execution and TCA deploy in your environment with no outbound egress required."],
                     ["Every asset class measured", "The TCA engine measures the OMS's full order history, not only what Atlas routed, rendered in your own portal."],
                   ].map(([t, d]) => (

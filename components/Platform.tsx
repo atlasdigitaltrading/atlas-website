@@ -16,9 +16,9 @@ import { TopOfBook } from "./TopOfBook";
 const tabs = [
   {
     label: "Pre-Trade Analytics",
-    desc: "Comprehensive pre-trade cost estimation powered by Almgren-Chriss impact models. Analyze spread, temporary impact, book depth walk, timing risk, and opportunity cost, broken down by basis points and USD. Includes per-venue 24h volume data and illustrative execution schedules for TWAP orders.",
+    desc: "Comprehensive pre-trade cost estimation powered by market-impact models. Analyze spread, temporary impact, book depth walk, timing risk, and opportunity cost, broken down by basis points and USD. Includes per-venue 24h volume data and illustrative execution schedules for TWAP orders.",
     features: [
-      "Almgren-Chriss cost decomposition",
+      "Five-component cost decomposition",
       "Per-venue volume & ADV analysis",
       "Trade difficulty assessment",
       "Illustrative execution schedule",

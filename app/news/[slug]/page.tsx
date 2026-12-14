@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { reader } from "@/lib/keystatic-reader";
 import { formatNewsDate } from "@/lib/news";
 
@@ -52,9 +51,7 @@ export default async function NewsItemPage(props: Props) {
   return (
     <div className="min-h-screen bg-atlas-bg">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <article className="mx-auto max-w-[760px] px-[clamp(16px,4vw,56px)] pb-24 pt-10">
         <Link href="/news" className="text-sm font-semibold text-atlas-accent no-underline hover:underline">
           ← All news

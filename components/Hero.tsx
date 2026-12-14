@@ -121,9 +121,9 @@ export function Hero() {
           {(
             [
               { v: 48, s: "h", l: "Execution Quality Scorecard" },
-              { v: 10, s: "+", l: "Algorithms + SOR & RFQ" },
+              { v: 8, s: "", l: "Execution Algorithms + SOR & RFQ" },
               { v: 6, s: "", l: "Asset Classes" },
-              { v: 25, s: "+", l: "Years Institutional Infrastructure" },
+              { v: 4, s: "", l: "Products, One Engine" },
             ] as { v: number | string; s: string; l: string }[]
           ).map((s, i) => (
             <div key={i} className="text-center">

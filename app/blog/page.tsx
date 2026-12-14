@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SectionLabel } from "@/components/SectionLabel";
@@ -22,9 +21,7 @@ export default async function BlogIndexPage() {
   return (
     <div className="min-h-screen bg-atlas-bg">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <main className="mx-auto max-w-[800px] px-[clamp(16px,4vw,56px)] pb-24 pt-10">
         <SectionLabel>Insights</SectionLabel>
         <SectionHeading>Blog</SectionHeading>

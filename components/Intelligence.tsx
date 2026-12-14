@@ -298,7 +298,7 @@ export function Intelligence() {
                     {sect.flow.label}
                   </span>
                 }
-                foot={`Buy = taker lifted the offer (trade above the venue's own mid; reported side fields are not trusted). Labels guarded: BUYERS >52%, SELLERS <48%, else BALANCED. Window: ${sect.flow.window_min}m.`}
+                foot="Buy = taker lifted the offer; sell = taker hit the bid. Derived from public trade data."
               >
                 <div className="mb-3 grid grid-cols-3 gap-2">
                   <StatTile label="Taker buying" value={fmtM(sect.flow.buy_usd_m)} tone="up" />

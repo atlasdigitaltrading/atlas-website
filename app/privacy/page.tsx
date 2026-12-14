@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 
 const EFFECTIVE_DATE = "December 13, 2026";
 const PRIVACY_EMAIL = "privacy@atlasdigitaltrading.com";
@@ -25,9 +24,7 @@ export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-atlas-bg">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <article className="mx-auto max-w-[760px] px-[clamp(16px,4vw,56px)] pb-24 pt-10">
         <span className="mb-4 inline-block rounded bg-[rgba(59,130,246,0.12)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-atlas-accent">
           Legal
