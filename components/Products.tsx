@@ -12,7 +12,7 @@ const products = [
     tagline:
       "The broker-neutral order and execution management system for hedge funds, asset managers, and proprietary trading firms.",
     features: [
-      "Smart order routing across all major CEX and DEX venues with three aggression modes",
+      "Smart order routing across all major CEX and DEX venues with four modes: Aggressive, Neutral, Passive, and Resting",
       "Eight execution algorithms plus RFQ for block liquidity and direct-to-broker routing",
       "Pre-trade cost decomposition and post-trade TCA, calibrated to your own fills",
       "Spot, perpetuals, options, prediction markets, and tokenized instruments on one ticket",

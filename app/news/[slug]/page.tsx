@@ -52,7 +52,7 @@ export default async function NewsItemPage(props: Props) {
     <div className="min-h-screen bg-atlas-bg">
       <NavBar />
       <div className="h-[68px]" aria-hidden />
-      <article className="mx-auto max-w-[760px] px-[clamp(16px,4vw,56px)] pb-24 pt-10">
+      <article className="mx-auto max-w-[760px] px-[clamp(16px,4vw,56px)] pb-24 pt-10 [overflow-wrap:anywhere]">
         <Link href="/news" className="text-sm font-semibold text-atlas-accent no-underline hover:underline">
           ← All news
         </Link>

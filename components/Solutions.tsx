@@ -5,7 +5,7 @@ const items = [
   {
     icon: "⚡",
     title: "Smart Order Routing",
-    desc: "Route across all major CEX and DEX venues with Aggressive, Passive, and Neutral modes. Real-time venue scoring on fill probability, latency, fees, and market impact, with every decision logged and replayable.",
+    desc: "Route across all major CEX and DEX venues with four modes: Aggressive, Neutral, Passive, and Resting, which rests at one venue and never takes liquidity. Real-time venue scoring on fill probability, latency, fees, and market impact, with every decision logged and replayable.",
   },
   {
     icon: "📊",
