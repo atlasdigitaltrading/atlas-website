@@ -1,11 +1,11 @@
 // The standing announcement pill in the hero. Shown when no live event pill
 // takes the slot, and only until `until`, so it cannot go stale.
 export const ANNOUNCEMENT = {
-  label: "News",
-  text: "Sterling Trading Tech and Atlas announce a technology collaboration",
-  cta: "Read the release",
-  href: "/news/sterling-trading-tech-and-atlas-digital-markets-turn-order-data-into-best-execution-evidence",
-  until: Date.parse("2027-01-15T00:00:00-05:00"),
+  label: "New",
+  text: "The Execution Quality Scorecard: what did last month's trading cost you?",
+  cta: "Learn more",
+  href: "/atlas-tca#scorecard",
+  until: Date.parse("2027-03-31T00:00:00-04:00"),
 };
 
 export function isAnnouncementLive(now = Date.now()) {

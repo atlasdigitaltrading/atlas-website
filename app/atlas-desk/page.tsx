@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { Footer } from "@/components/Footer";
 import { ProductShot } from "@/components/ProductShot";
 import { SectionLabel } from "@/components/SectionLabel";
@@ -9,7 +8,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 export const metadata: Metadata = {
   title: "Atlas DESK: Sell-Side Broker OMS/EMS | Atlas Digital Markets",
   description:
-    "The broker platform for crypto desks and OTC dealers: low-touch/high-touch rules engine, principal and agency workflows, internal crossing, inventory auto-hedging, and per-client pricing, running today.",
+    "The broker platform for broker-dealers, OTC dealers and digital-asset desks: low-touch/high-touch rules engine, principal and agency workflows, internal crossing, inventory auto-hedging, and per-client pricing, running today.",
   alternates: { canonical: "/atlas-desk" },
   openGraph: {
     images: [{ url: "/og/og-atlas-desk-v2.png", width: 1200, height: 630 }],
@@ -41,9 +40,7 @@ export default function AtlasDeskPage() {
   return (
     <div className="min-h-screen bg-atlas-bg text-atlas-white">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <main className="px-[clamp(16px,4vw,56px)] pb-16 pt-12">
         <div className="mx-auto max-w-[1100px]">
           {/* hero */}
@@ -55,11 +52,13 @@ export default function AtlasDeskPage() {
               <span className="text-atlas-accent">Keep the spread.</span>
             </h1>
             <p className="mb-0 mt-5 max-w-[640px] text-[15.5px] leading-relaxed text-atlas-gray">
-              For crypto brokers and OTC desks: one workbench that takes client
+              For brokers, OTC desks and agency desks: one workbench that takes client
               flow from quote to cover: rules engine, blotter, netting,
               inventory and treasury, deployed per broker, on your own
               infrastructure, with your clients as tenants. This is the working
-              software, not a mock-up.
+              software, not a mock-up. It covers digital assets and tokenized
+              instruments today, and extends to the other asset classes as the
+              engine does.
             </p>
           </div>
 
@@ -169,6 +168,33 @@ export default function AtlasDeskPage() {
               </Link>
               .
             </p>
+          </section>
+
+          {/* the broker pilot */}
+          <section className="mb-14">
+            <div className="mb-6">
+              <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-accent">
+                The broker pilot
+              </div>
+              <h2 className="font-display m-0 text-2xl font-bold">
+                Three steps, with success measures written down at the start
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {[
+                ["Scope", "Instruments, clients, venues and pricing rules agreed with the desk, with success measures written down at the start."],
+                ["Run beside current tools", "Atlas DESK runs on the broker's own keys next to the existing workflow for a fixed period."],
+                ["Read out and decide", "TCA on both legs of every order shows what the desk kept and what it gave away, and the desk decides on production."],
+              ].map(([t, d], i) => (
+                <div key={t} className="rounded-[14px] border border-atlas-border bg-atlas-card p-5">
+                  <div className="mb-3 flex h-7 w-7 items-center justify-center rounded-md bg-atlas-accent/10 text-[12px] font-bold text-atlas-accent">
+                    {i + 1}
+                  </div>
+                  <h3 className="font-display m-0 mb-2 text-[15px] font-bold">{t}</h3>
+                  <p className="m-0 text-[12.5px] leading-relaxed text-atlas-gray">{d}</p>
+                </div>
+              ))}
+            </div>
           </section>
 
           {/* CTA */}

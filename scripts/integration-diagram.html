@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Source for public/diagrams/integration-option-a-v2.png (Atlas Infrastructure, Option A).
+     Render: node scripts/render-integration-diagram.mjs -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Sans:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1440px;height:620px;background:#f7f7f8;font-family:"DM Sans",sans-serif;color:#18181b;position:relative;overflow:hidden}
+  .grp{position:absolute;border:2px dashed #a1a1aa;border-radius:14px}
+  .grp.atlas{border-color:#2563eb}
+  .glabel{position:absolute;font-family:"JetBrains Mono",monospace;font-size:15px;letter-spacing:.06em;color:#52525b}
+  .glabel.atlas{color:#2563eb}
+  .box{position:absolute;background:#fff;border:1.5px solid #d4d4d8;border-radius:12px;padding:16px 20px}
+  .box.hi{background:#eff6ff;border-color:#2563eb}
+  .box.muted{background:#ececee}
+  .t{font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:21px;margin-bottom:6px}
+  .hi .t{color:#1d4ed8}
+  .d{font-size:15.5px;line-height:1.45;color:#52525b}
+  ul.d{list-style:none}
+  ul.d li::before{content:"· ";color:#2563eb;font-weight:700}
+  .fix{position:absolute;background:#fff;border:2px solid #2563eb;border-radius:10px;text-align:center;font-family:"JetBrains Mono",monospace;color:#1d4ed8}
+  .lbl{position:absolute;font-family:"JetBrains Mono",monospace;font-size:13.5px;color:#2563eb;text-align:center}
+  svg{position:absolute;inset:0}
+</style></head><body>
+  <div class="grp" style="left:20px;top:44px;width:450px;height:556px"></div>
+  <div class="glabel" style="left:24px;top:14px">YOUR PLATFORM: UNCHANGED</div>
+  <div class="grp atlas" style="left:740px;top:44px;width:430px;height:556px"></div>
+  <div class="glabel atlas" style="left:744px;top:14px">ATLAS</div>
+
+  <div class="box" style="left:50px;top:74px;width:390px;height:112px">
+    <div class="t">Front ends</div>
+    <div class="d">Your clients&rsquo; desktop, web, mobile and API applications</div>
+  </div>
+  <div class="box" style="left:50px;top:246px;width:390px;height:132px">
+    <div class="t">Your OMS</div>
+    <div class="d">Order management, pre-trade risk, buying power, positions, and books and records</div>
+  </div>
+  <div class="box muted" style="left:50px;top:438px;width:390px;height:132px">
+    <div class="t">Existing venues</div>
+    <div class="d">Your current destinations, routed exactly as today</div>
+  </div>
+
+  <div class="fix" style="left:525px;top:244px;width:160px;height:76px;padding-top:12px">
+    <div style="font-size:20px;font-weight:500">FIX 4.4</div>
+    <div style="font-size:13px;margin-top:4px">REST / WS</div>
+  </div>
+  <div class="lbl" style="left:490px;top:206px;width:230px">orders, newer markets</div>
+  <div class="lbl" style="left:476px;top:398px;width:258px;line-height:1.45">execution reports<br>drop copy · positions</div>
+
+  <div class="box hi" style="left:770px;top:74px;width:370px;height:304px">
+    <div class="t">Atlas execution engine</div>
+    <ul class="d" style="font-size:16px;line-height:1.7">
+      <li>Pre-trade cost model, per client</li>
+      <li>Smart Order Router</li>
+      <li>Execution algorithms and RFQ</li>
+      <li>TCA on every fill</li>
+      <li>Calibration loop: models trained on each client&rsquo;s own fills</li>
+    </ul>
+  </div>
+  <div class="box" style="left:770px;top:438px;width:370px;height:132px">
+    <div class="t">Client custody and venue accounts</div>
+    <div class="d">Assets stay with the client or its custodian</div>
+  </div>
+
+  <div class="box muted" style="left:1210px;top:136px;width:210px;height:180px">
+    <div class="t">Venues</div>
+    <div class="d">Digital asset CEX and DEX<br>Tokenized instruments<br>Prediction markets</div>
+  </div>
+
+  <svg width="1440" height="620" viewBox="0 0 1440 620">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+      <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#71717a"/></marker>
+    </defs>
+    <!-- front ends -> OMS -->
+    <line x1="245" y1="187" x2="245" y2="243" stroke="#71717a" stroke-width="2.5" marker-end="url(#g)"/>
+    <!-- OMS -> existing venues -->
+    <line x1="245" y1="379" x2="245" y2="435" stroke="#71717a" stroke-width="2.5" marker-end="url(#g)"/>
+    <!-- OMS -> FIX -> engine -->
+    <line x1="441" y1="282" x2="522" y2="282" stroke="#2563eb" stroke-width="2.5" marker-end="url(#a)"/>
+    <line x1="686" y1="282" x2="767" y2="282" stroke="#2563eb" stroke-width="2.5" marker-end="url(#a)"/>
+    <!-- engine -> OMS return (dashed) -->
+    <line x1="769" y1="350" x2="444" y2="350" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a)"/>
+    <!-- engine -> venues -->
+    <line x1="1141" y1="226" x2="1207" y2="226" stroke="#2563eb" stroke-width="2.5" marker-end="url(#a)"/>
+    <!-- engine <-> custody -->
+    <line x1="955" y1="382" x2="955" y2="434" stroke="#2563eb" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  </svg>
+</body></html>

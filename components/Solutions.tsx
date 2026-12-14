@@ -5,7 +5,7 @@ const items = [
   {
     icon: "⚡",
     title: "Smart Order Routing",
-    desc: "Route across 16+ CEX and DEX venues with Aggressive, Passive, and Neutral modes. Real-time venue scoring on fill probability, latency, fees, and market impact, with every decision logged and replayable.",
+    desc: "Route across all major CEX and DEX venues with four modes: Aggressive, Neutral, Passive, and Resting, which rests at one venue and never takes liquidity. Real-time venue scoring on fill probability, latency, fees, and market impact, with every decision logged and replayable.",
   },
   {
     icon: "📊",
@@ -24,8 +24,8 @@ const items = [
   },
   {
     icon: "🧭",
-    title: "Six Asset Classes",
-    desc: "Spot, perpetuals, options, prediction markets, tokenized stocks, and equities on one engine. A canonical order and fill contract means routing, analytics, and measurement work the same way across all of them.",
+    title: "Traditional and Newer Markets",
+    desc: "Traditional markets: equities, options, and futures. Newer markets: digital assets (spot, options, perps), prediction markets, and tokenized instruments. Live today: US equities TCA, digital assets and tokenized instruments end to end, and prediction-market routing on Kalshi and Polymarket. One order and fill contract across all of them.",
   },
   {
     icon: "🛡️",

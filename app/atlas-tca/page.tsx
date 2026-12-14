@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { Footer } from "@/components/Footer";
 import { SectionLabel } from "@/components/SectionLabel";
 import { TcaScorecard } from "@/components/TcaScorecard";
@@ -70,9 +69,7 @@ export default function AtlasTcaPage() {
   return (
     <div className="min-h-screen bg-atlas-bg text-atlas-white">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <main className="px-[clamp(16px,4vw,56px)] pb-16 pt-12">
         <div className="mx-auto max-w-[1100px]">
           {/* hero */}
@@ -111,12 +108,12 @@ export default function AtlasTcaPage() {
             </div>
             <div className="rounded-[14px] border border-atlas-border bg-atlas-card p-6">
               <p className="m-0 text-[14px] leading-relaxed text-atlas-offwhite">
-                Two heads of trading at separate institutions independently
-                reached the same conclusion: routing in crypto is largely
-                solved, and the gap is measurement. No consolidated tape, no
-                standard arrival benchmark, and no independent read on whether
-                a venue fills what it quotes. Measurement and execution should
-                be separable, and the desk that owns the flow should own the
+                Heads of trading we work with reached the same conclusion: the
+                gap is measurement. Regulation is moving the same way. If the
+                SEC rescinds the trade-through rule, each broker&rsquo;s own
+                best-execution evidence becomes the main protection for client
+                orders. The same stock now trades in more places and at more
+                hours, and the firm that owns the flow should own the
                 scorecard.
               </p>
             </div>
@@ -161,51 +158,127 @@ export default function AtlasTcaPage() {
             </div>
           </section>
 
-          {/* coverage + scorecard offer */}
-          <section className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-[14px] border border-atlas-border bg-atlas-card p-7">
-              <h2 className="font-display m-0 text-xl font-bold">Asset coverage</h2>
-              <p className="mt-3 text-[14px] leading-relaxed text-atlas-gray">
-                Digital assets: live in production. US equities: in delivery
-                to Sterling Trading Tech clients inside Sterling OMS 360 and
-                the Sterling Data Warehouse, with options TCA following as a
-                later release. Prediction markets: execution is live on AtlasX
-                and measurement is in build, on the same engine. The engine is
-                asset-class agnostic by architecture: a canonical fill
-                contract, benchmark mathematics with golden test fixtures, and
-                per-client column-mapped ingestion, with no dependency on any
-                other Atlas service.
-              </p>
-              <Link
-                href="/news/sterling-trading-tech-and-atlas-digital-markets-turn-order-data-into-best-execution-evidence"
-                className="mt-3 inline-block text-[13px] font-semibold text-atlas-accent no-underline hover:underline"
-              >
-                Read the Sterling Trading Tech announcement →
-              </Link>
-            </div>
-            <div
-              className="rounded-[14px] border border-atlas-purple/40 p-7"
-              style={{ background: "radial-gradient(70% 130% at 50% 0%, rgba(167,139,250,0.14), transparent 60%), #0f0f12" }}
-            >
-              <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-purple">
-                Where to start
+          {/* coverage */}
+          <section className="mb-14 rounded-[14px] border border-atlas-border bg-atlas-card p-7">
+            <h2 className="font-display m-0 text-xl font-bold">Asset coverage</h2>
+            <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div>
+                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-purple">
+                  Traditional markets
+                </div>
+                <p className="m-0 text-[14px] leading-relaxed text-atlas-gray">
+                  US equities TCA is live. Options and futures follow in 2027.
+                </p>
               </div>
-              <h2 className="font-display m-0 text-xl font-bold">
-                The Execution Quality Scorecard
-              </h2>
-              <p className="mt-3 text-[14px] leading-relaxed text-atlas-gray">
-                A complimentary, backward-looking analysis on a slice of the
-                desk&rsquo;s own production fills, returned within 48 hours. No
-                integration, no procurement, no commitment. Four things agreed
-                before the file moves: a named sponsor, production fills, a
-                booked readout, and a threshold stated in advance, so the
-                readout is a decision meeting rather than a presentation. One
-                Scorecard per firm.
-              </p>
-              <Link href="/#demo" className="mt-4 inline-block rounded-lg bg-atlas-purple px-5 py-2.5 text-sm font-bold text-[#09090b] no-underline transition-opacity hover:opacity-90">
-                Request a Scorecard
-              </Link>
+              <div>
+                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-purple">
+                  Newer markets
+                </div>
+                <p className="m-0 text-[14px] leading-relaxed text-atlas-gray">
+                  Digital assets (spot, perpetuals, options) and tokenized
+                  instruments are live. Prediction-market TCA follows in 2027;
+                  prediction-market execution is already live on AtlasX.
+                </p>
+              </div>
             </div>
+            <p className="mb-0 mt-4 text-[13px] leading-relaxed text-atlas-gray-dark">
+              One engine for every asset class: a canonical fill contract,
+              benchmark mathematics with golden test fixtures, and per-client
+              column-mapped ingestion.
+            </p>
+            <Link
+              href="/news/sterling-trading-tech-and-atlas-digital-markets-turn-order-data-into-best-execution-evidence"
+              className="mt-3 inline-block text-[13px] font-semibold text-atlas-accent no-underline hover:underline"
+            >
+              Read the US equities TCA announcement →
+            </Link>
+          </section>
+
+          {/* execution quality scorecard */}
+          <section
+            id="scorecard"
+            className="mb-14 scroll-mt-28 rounded-[14px] border border-atlas-purple/40 p-7 md:p-9"
+            style={{ background: "radial-gradient(70% 130% at 50% 0%, rgba(167,139,250,0.14), transparent 60%), #0f0f12" }}
+          >
+            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-purple">
+              Where to start · The Execution Quality Scorecard
+            </div>
+            <h2 className="font-display m-0 text-[clamp(24px,3vw,32px)] font-bold leading-tight">
+              What did last month&rsquo;s trading cost you?
+            </h2>
+            <p className="mb-0 mt-3 max-w-[720px] text-[15px] leading-relaxed text-atlas-gray">
+              Atlas measures it on your own fills and delivers the answer in 48
+              hours. You send one file. There is no integration and nothing to
+              install, and it works whichever system executed the trades. One
+              basis point on $1 billion traded is $100,000 a year; the
+              Scorecard shows where yours go.
+            </p>
+            <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {[
+                {
+                  h: "What you get",
+                  items: [
+                    "Total execution cost against arrival price, in basis points and dollars",
+                    "Cost broken down by venue, broker, order size and time of day",
+                    "Price movement after each fill, by venue",
+                    "Your three largest sources of cost, ranked in dollars",
+                    "A 45-minute readout with Atlas leadership",
+                  ],
+                },
+                {
+                  h: "What Atlas needs",
+                  items: [
+                    "A named sponsor who owns the result",
+                    "One month of production orders and fills",
+                    "The readout on the calendar before the file moves",
+                    "The result that would lead you to subscribe, agreed up front",
+                  ],
+                },
+                {
+                  h: "How it works",
+                  items: [
+                    "Sign the order form and set the readout date",
+                    "Send one month of orders and fills, exported from your OMS or EMS",
+                    "Receive your Scorecard within 48 hours of a complete file, then walk through it together",
+                  ],
+                },
+              ].map((c) => (
+                <div key={c.h}>
+                  <h3 className="font-display m-0 mb-2.5 text-[15px] font-bold">{c.h}</h3>
+                  <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                    {c.items.map((it) => (
+                      <li key={it} className="flex gap-2 text-[13px] leading-relaxed text-atlas-gray">
+                        <span className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-atlas-purple/70" />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="mt-7 grid grid-cols-1 gap-4 border-t border-atlas-border pt-6 text-[13px] leading-relaxed text-atlas-gray md:grid-cols-3">
+              <p className="m-0">
+                <span className="font-semibold text-atlas-offwhite">Your data.</span>{" "}
+                Used only to produce your Scorecard, never shared, and deleted
+                on request. A mutual NDA is available before you send anything.
+              </p>
+              <p className="m-0">
+                <span className="font-semibold text-atlas-offwhite">Coverage.</span>{" "}
+                Available now for US equities, digital assets and tokenized
+                instruments. Options, futures and prediction markets follow.
+              </p>
+              <p className="m-0">
+                <span className="font-semibold text-atlas-offwhite">Terms.</span>{" "}
+                A fixed fee, credited in full against an annual Atlas TCA
+                subscription. One Scorecard per firm.
+              </p>
+            </div>
+            <Link
+              href="/?ref=scorecard#demo"
+              className="mt-7 inline-block rounded-lg bg-atlas-purple px-6 py-3 text-sm font-bold text-[#09090b] no-underline transition-opacity hover:opacity-90"
+            >
+              Request the order form →
+            </Link>
           </section>
 
           {/* what it does not do */}
@@ -230,7 +303,7 @@ export default function AtlasTcaPage() {
                 Own the scorecard on your own flow.
               </div>
               <div className="mt-1 text-[13px] text-atlas-gray">
-                Send a fill file, get a readout in 48 hours. Keep the system you run.
+                One month of fills, a Scorecard in 48 hours. Keep the system you run.
               </div>
             </div>
             <div className="flex flex-wrap gap-3">

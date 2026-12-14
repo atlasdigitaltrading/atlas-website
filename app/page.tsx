@@ -8,11 +8,13 @@ import { Hero } from "@/components/Hero";
 import { IntelligenceTeaser } from "@/components/IntelligenceTeaser";
 import { NavBar } from "@/components/NavBar";
 import { NetworkSection } from "@/components/NetworkSection";
-import { TickerStrip } from "@/components/TickerStrip";
 import { Products } from "@/components/Products";
 import { Platform } from "@/components/Platform";
 import { Solutions } from "@/components/Solutions";
 import { WhyAtlas } from "@/components/WhyAtlas";
+import { WhyNow } from "@/components/WhyNow";
+import { Coverage } from "@/components/Coverage";
+import { HowToEngage } from "@/components/HowToEngage";
 import { getLatestPosts } from "@/lib/posts";
 
 export default async function Home() {
@@ -22,19 +24,20 @@ export default async function Home() {
     <div className="min-h-screen bg-atlas-bg text-atlas-white">
       <HashScroll />
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <Hero />
       <EventBanner />
+      <WhyNow />
       <IntelligenceTeaser />
       <Products />
       <NetworkSection />
       <Platform />
       <Solutions />
+      <Coverage />
       <Clients />
       <WhyAtlas />
       <BlogSection latest={latest} />
+      <HowToEngage />
       <DemoForm />
       <Footer />
     </div>

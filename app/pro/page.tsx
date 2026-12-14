@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { Footer } from "@/components/Footer";
 import { Subscribe } from "@/components/Subscribe";
 import { SectionLabel } from "@/components/SectionLabel";
@@ -36,9 +35,7 @@ export default function ProWaitlistPage() {
   return (
     <div className="min-h-screen bg-atlas-bg text-atlas-white">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <main className="px-[clamp(16px,4vw,56px)] pb-10 pt-12">
         <div className="mx-auto max-w-[880px] text-center">
           <SectionLabel>Atlas Pro</SectionLabel>

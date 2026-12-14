@@ -16,9 +16,9 @@ import { TopOfBook } from "./TopOfBook";
 const tabs = [
   {
     label: "Pre-Trade Analytics",
-    desc: "Comprehensive pre-trade cost estimation powered by Almgren-Chriss impact models. Analyze spread, temporary impact, book depth walk, timing risk, and opportunity cost, broken down by basis points and USD. Includes per-venue 24h volume data and illustrative execution schedules for TWAP orders.",
+    desc: "Comprehensive pre-trade cost estimation powered by market-impact models. Analyze spread, temporary impact, book depth walk, timing risk, and opportunity cost, broken down by basis points and USD. Includes per-venue 24h volume data and illustrative execution schedules for TWAP orders.",
     features: [
-      "Almgren-Chriss cost decomposition",
+      "Five-component cost decomposition",
       "Per-venue volume & ADV analysis",
       "Trade difficulty assessment",
       "Illustrative execution schedule",
@@ -28,7 +28,7 @@ const tabs = [
   },
   {
     label: "Trading",
-    desc: "Multi-venue price charts with real-time data from Binance, Coinbase, Kraken, OKX and more. Consolidated order book (CLOB) aggregates liquidity across all venues. Smart Order Router with Aggressive, Passive, and Neutral execution modes. Full order ticket with market, limit, and stop-limit order types.",
+    desc: "Multi-venue price charts with real-time data from Binance, Coinbase, Kraken, OKX and more. Consolidated order book (CLOB) aggregates liquidity across all venues. Smart Order Router with Aggressive, Neutral, Passive, and Resting modes. Full order ticket with market, limit, and stop-limit order types.",
     features: [
       "Multi-venue price charts & order books",
       "Consolidated Limit Order Book (CLOB)",

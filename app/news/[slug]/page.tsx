@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { reader } from "@/lib/keystatic-reader";
 import { formatNewsDate } from "@/lib/news";
 
@@ -21,7 +20,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const item = await reader.collections.news.read(slug);
   if (!item) return { title: "News | Atlas Digital Markets" };
   const title = `${item.title} | Atlas Digital Markets`;
-  const image = item.ogImage || "/og/og-home-v4.png";
+  const image = item.ogImage || "/og/og-home-v5.png";
   return {
     title,
     description: item.excerpt,
@@ -52,10 +51,8 @@ export default async function NewsItemPage(props: Props) {
   return (
     <div className="min-h-screen bg-atlas-bg">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
-      <article className="mx-auto max-w-[760px] px-[clamp(16px,4vw,56px)] pb-24 pt-10">
+      <div className="h-[68px]" aria-hidden />
+      <article className="mx-auto max-w-[760px] px-[clamp(16px,4vw,56px)] pb-24 pt-10 [overflow-wrap:anywhere]">
         <Link href="/news" className="text-sm font-semibold text-atlas-accent no-underline hover:underline">
           ← All news
         </Link>

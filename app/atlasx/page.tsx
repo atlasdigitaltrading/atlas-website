@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NavBar } from "@/components/NavBar";
-import { TickerStrip } from "@/components/TickerStrip";
 import { Footer } from "@/components/Footer";
 import { ProductShot } from "@/components/ProductShot";
 import { SectionLabel } from "@/components/SectionLabel";
@@ -9,7 +8,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 export const metadata: Metadata = {
   title: "AtlasX: Buy-Side OEMS | Atlas Digital Markets",
   description:
-    "The institutional OEMS whose trading models calibrate to each firm's own execution flow. Smart order routing, execution algorithms, RFQ, and pre/post-trade analytics across spot, perps, and options.",
+    "The institutional OEMS whose trading models calibrate to each firm's own execution flow. Smart order routing, execution algorithms, RFQ, and pre/post-trade analytics across spot, perpetuals, options, tokenized instruments, and prediction markets.",
   alternates: { canonical: "/atlasx" },
   openGraph: {
     images: [{ url: "/og/og-atlasx-v2.png", width: 1200, height: 630 }],
@@ -41,9 +40,7 @@ export default function AtlasXPage() {
   return (
     <div className="min-h-screen bg-atlas-bg text-atlas-white">
       <NavBar />
-      <div className="mt-[68px] sticky top-[68px] z-[999]">
-        <TickerStrip />
-      </div>
+      <div className="h-[68px]" aria-hidden />
       <main className="px-[clamp(16px,4vw,56px)] pb-16 pt-12">
         <div className="mx-auto max-w-[1100px]">
           {/* hero */}
@@ -117,7 +114,7 @@ export default function AtlasXPage() {
                   Implementation Shortfall, Arrival, Liquidity Seeker, Iceberg,
                   Pegged and others), plus RFQ for block liquidity, and direct-to-broker
                   routing into the Atlas DESK network. Spot, perpetuals, and options,
-                  with prediction markets and tokenized stocks on the same ticket.
+                  with prediction markets and tokenized instruments on the same ticket.
                 </p>
               </div>
             </div>
@@ -145,9 +142,8 @@ export default function AtlasXPage() {
                 <Link href="/intelligence" className="text-atlas-accent no-underline hover:underline">
                   Market Intelligence
                 </Link>{" "}
-                feed, wired into the desk: verified taker flow (aggressor side
-                derived against each venue&rsquo;s own mid; reported side
-                fields are not trusted), per-venue markout, book absorption.
+                feed, wired into the desk: verified taker flow, per-venue markout,
+                book absorption.
                 And for your own orders: implementation-shortfall decomposition,
                 per-venue attribution, and markouts on every fill.
               </p>
@@ -186,6 +182,94 @@ export default function AtlasXPage() {
               comes from closing the loop, and it is why AtlasX gets more
               accurate for your desk the longer you run on it.
             </p>
+          </section>
+
+          {/* intelligence roadmap */}
+          <section className="mb-16">
+            <div className="mb-6 max-w-[820px]">
+              <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-accent">Intelligence roadmap</div>
+              <h2 className="font-display m-0 text-2xl font-bold">Classical, explainable machine learning in the execution path</h2>
+              <p className="mb-0 mt-3 text-[14px] leading-relaxed text-atlas-gray">
+                Every model decision can be attributed, as institutional
+                compliance requires. The longer a firm runs on Atlas, the
+                sharper its forecasts get, and that history stays with the
+                firm.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Live", "Firm-specific ML calibration", "Models that learn from each firm's own fills, in production."],
+                ["Next", "Microstructure intelligence", "Toxicity and adverse-selection detection, and market-regime classification."],
+                ["Next", "Predictive execution", "Forward-looking volatility, volume, liquidity and depth forecasts feeding the router and the algorithms."],
+                ["Later", "Agentic AI advisory", "Natural-language TCA narratives, a pre-trade strategy advisor and anomaly explanation. The AI recommends and the trader decides."],
+              ].map(([k, t, d], i) => (
+                <div key={t} className={`rounded-[14px] border bg-atlas-card p-5 ${i === 0 ? "border-atlas-accent/50" : "border-atlas-border"}`}>
+                  <div className={`mb-2 text-[11px] font-bold uppercase tracking-[0.12em] ${i === 0 ? "text-atlas-green" : "text-atlas-accent"}`}>{k}</div>
+                  <h3 className="font-display m-0 mb-2 text-[15px] font-bold">{t}</h3>
+                  <p className="m-0 text-[12.5px] leading-relaxed text-atlas-gray">{d}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* tokenized instruments */}
+          <section className="mb-16">
+            <div className="mb-6 max-w-[820px]">
+              <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-accent">Newer markets</div>
+              <h2 className="font-display m-0 text-2xl font-bold">One stock, six forms, one reference price</h2>
+              <p className="mb-0 mt-3 text-[14px] leading-relaxed text-atlas-gray">
+                The same exposure to a US stock now trades as a listed share,
+                in the overnight session, as a depository token, on tokenized
+                securities venues, as an offshore token and as a perpetual
+                future. Each form has its own venue, hours and price. Atlas
+                measures every fill, in any form, against one reference price,
+                so a firm can show that its client received the best price
+                available across all of them.
+              </p>
+            </div>
+            <div className="overflow-x-auto rounded-[14px] border border-atlas-border bg-atlas-card">
+              <table className="w-full min-w-[640px] border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-atlas-border text-[10.5px] font-bold uppercase tracking-[0.12em] text-atlas-gray-dark">
+                    <th className="px-5 py-3">Instrument</th>
+                    <th className="px-5 py-3">Issuers and structure</th>
+                    <th className="px-5 py-3">Venues Atlas connects to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Tokenized stocks and ETFs", "xStocks, Ondo Global Markets, bStocks. Tokens backed by the underlying shares.", "Kraken, Bybit, Bitget, Gate, KuCoin, OKX, Binance"],
+                    ["Stock and ETF perpetuals", "Perpetual futures tracking US stocks, ETFs and indices. Price exposure, traded 24/7.", "Binance, Bitget, Hyperliquid, Kraken, OKX, Bybit, MEXC"],
+                    ["Tokenized gold", "PAXG and XAUT. Tokens backed by allocated gold.", "Binance, Kraken, OKX, Bybit, Bitget, Gate"],
+                    ["US tokenized securities venues", "Tokenized NMS stocks traded under the SEC's 2026 exemption.", "Added as venues open"],
+                  ].map(([a, b, c]) => (
+                    <tr key={a} className="border-b border-atlas-border/60 align-top last:border-b-0">
+                      <td className="px-5 py-3 text-[13px] font-semibold text-atlas-white">{a}</td>
+                      <td className="px-5 py-3 text-[13px] leading-relaxed text-atlas-gray">{b}</td>
+                      <td className="px-5 py-3 text-[13px] leading-relaxed text-atlas-gray">{c}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mb-0 mt-3 text-[12.5px] text-atlas-gray-dark">
+              Availability of each instrument depends on the client&rsquo;s jurisdiction and venue accounts.
+            </p>
+          </section>
+
+          {/* trust */}
+          <section className="mb-16 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              ["Deployment", "A dedicated instance per client", "Each client runs on its own instance, with no commingling of data or flow."],
+              ["Audit", "Every order replayable", "Any order can be replayed exactly as it happened, with the routing reasoning attached."],
+              ["Security", "Keys that trade and cannot withdraw", "Exchange keys carry trading permission only. Assets stay in the client's own venue and custody accounts."],
+            ].map(([k, t, d]) => (
+              <div key={t} className="rounded-[14px] border border-atlas-border bg-atlas-card p-6">
+                <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-accent">{k}</div>
+                <h3 className="font-display m-0 mb-2 text-[16px] font-bold">{t}</h3>
+                <p className="m-0 text-[13px] leading-relaxed text-atlas-gray">{d}</p>
+              </div>
+            ))}
           </section>
 
           {/* CTA */}

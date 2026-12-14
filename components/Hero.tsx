@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { EVENT, isEventLive } from "@/lib/event";
 import { ANNOUNCEMENT, isAnnouncementLive } from "@/lib/announcement";
+import { useNow } from "@/lib/useNow";
 
 export function Hero() {
   const [vis, setVis] = useState(false);
+  const now = useNow();
   useEffect(() => {
     const t = setTimeout(() => setVis(true), 100);
     return () => clearTimeout(t);
@@ -36,15 +38,23 @@ export function Hero() {
           vis ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
         }`}
       >
-        {isEventLive() ? (
+        {now === null ? (
+          <div className="mb-6 h-[27px]" aria-hidden />
+        ) : isEventLive(now) ? (
           <a
             href={`#${EVENT.id}`}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-atlas-accent/40 bg-atlas-accent/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-atlas-accent no-underline transition-colors hover:bg-atlas-accent/20"
+            className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-atlas-accent/40 bg-atlas-accent/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-atlas-accent no-underline transition-colors hover:bg-atlas-accent/20"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-atlas-accent" />
-            Meet us at {EVENT.name} · 7–8 Oct · {EVENT.booth}
+            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-atlas-accent" />
+            <span className="min-w-0 truncate">
+              <span className="sm:hidden">Webinar · Dec 15, 4:30 pm ET</span>
+              <span className="hidden sm:inline">Live webinar with {EVENT.cohost} · {EVENT.short}</span>
+            </span>
+            <span className="flex-shrink-0">
+              <span className="hidden sm:inline">· Reserve your spot </span>→
+            </span>
           </a>
-        ) : isAnnouncementLive() ? (
+        ) : isAnnouncementLive(now) ? (
           <a
             href={ANNOUNCEMENT.href}
             className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-atlas-accent/40 bg-atlas-accent/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-atlas-accent no-underline transition-colors hover:bg-atlas-accent/20"
@@ -61,9 +71,22 @@ export function Hero() {
           for Institutional Trading
         </h1>
 
-        <p className="font-display mx-auto mb-4 max-w-[820px] text-[clamp(17px,1.8vw,24px)] font-semibold leading-snug tracking-tight text-atlas-offwhite">
-          Equities, options, digital assets, tokenized stocks and prediction markets on&nbsp;one&nbsp;engine.
+        <p className="font-display mx-auto mb-5 max-w-[820px] text-[clamp(17px,1.8vw,24px)] font-semibold leading-snug tracking-tight text-atlas-offwhite">
+          Atlas measures what every trade really costs, proves best execution
+          on each firm&rsquo;s own fills, and uses that to route the next
+          trade&nbsp;better.
         </p>
+
+        <div className="mx-auto mb-6 flex max-w-[820px] flex-wrap justify-center gap-x-6 gap-y-1.5 text-[13.5px] text-atlas-gray">
+          <span>
+            <span className="font-semibold uppercase tracking-[0.1em] text-atlas-accent text-[11px]">Traditional markets</span>{" "}
+            Equities, options, futures
+          </span>
+          <span>
+            <span className="font-semibold uppercase tracking-[0.1em] text-atlas-accent text-[11px]">Newer markets</span>{" "}
+            Digital assets, prediction markets, tokenized instruments
+          </span>
+        </div>
 
         <p className="mx-auto mb-9 max-w-[660px] text-[clamp(15px,1.4vw,18px)] leading-relaxed text-atlas-gray">
           One engine, every side of the trade. AtlasX for the buy side, Atlas
@@ -87,14 +110,20 @@ export function Hero() {
             See the Platform
           </a>
         </div>
+        <a
+          href="/atlas-tca#scorecard"
+          className="mt-5 inline-block text-[14px] font-semibold text-atlas-accent no-underline hover:underline"
+        >
+          Get your own number: the Execution Quality Scorecard →
+        </a>
 
         <div className="mt-14 flex flex-wrap justify-center gap-[clamp(28px,5vw,60px)] border-t border-atlas-border pt-9">
           {(
             [
-              { v: 16, s: "+", l: "Connected Venues" },
-              { v: 10, s: "+", l: "Algorithms + SOR & RFQ" },
+              { v: 48, s: "h", l: "Execution Quality Scorecard" },
+              { v: 8, s: "", l: "Execution Algorithms + SOR & RFQ" },
               { v: 6, s: "", l: "Asset Classes" },
-              { v: 25, s: "+", l: "Years Institutional Infrastructure" },
+              { v: 4, s: "", l: "Products, One Engine" },
             ] as { v: number | string; s: string; l: string }[]
           ).map((s, i) => (
             <div key={i} className="text-center">
