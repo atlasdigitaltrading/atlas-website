@@ -51,7 +51,7 @@ export function Hero() {
               <span className="hidden sm:inline">Live webinar with {EVENT.cohost} · {EVENT.short}</span>
             </span>
             <span className="flex-shrink-0">
-              · <span className="hidden sm:inline">Reserve your spot</span><span className="sm:hidden">Register</span> →
+              <span className="hidden sm:inline">· Reserve your spot </span>→
             </span>
           </a>
         ) : isAnnouncementLive(now) ? (
