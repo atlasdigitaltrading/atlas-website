@@ -287,7 +287,7 @@ export default function AtlasTcaPage() {
               What Atlas does not do
             </div>
             <p className="m-0 text-[14px] leading-relaxed text-atlas-offwhite">
-              No routing, no execution, no order flow, no custody. Atlas is
+              No routing, no execution, no order flow, no custody. Atlas TCA is
               agency-only, takes no venue rebates, and runs no proprietary
               book, so the measurement layer has no economic interest in which
               venue a fill lands on. That is the condition for the measurement
