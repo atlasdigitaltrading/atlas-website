@@ -167,7 +167,7 @@ export default function AtlasTcaPage() {
                   Traditional markets
                 </div>
                 <p className="m-0 text-[14px] leading-relaxed text-atlas-gray">
-                  US equities TCA is live. Options and futures follow in 2027.
+                  US equities TCA is live. Options and futures follow in Q2 2027.
                 </p>
               </div>
               <div>
@@ -175,9 +175,8 @@ export default function AtlasTcaPage() {
                   Newer markets
                 </div>
                 <p className="m-0 text-[14px] leading-relaxed text-atlas-gray">
-                  Digital assets (spot, perpetuals, options) and tokenized
-                  instruments are live. Prediction-market TCA follows in 2027;
-                  prediction-market execution is already live on AtlasX.
+                  Digital assets (spot, perpetuals, options), prediction
+                  markets and tokenized instruments are live.
                 </p>
               </div>
             </div>
@@ -264,8 +263,9 @@ export default function AtlasTcaPage() {
               </p>
               <p className="m-0">
                 <span className="font-semibold text-atlas-offwhite">Coverage.</span>{" "}
-                Available now for US equities, digital assets and tokenized
-                instruments. Options, futures and prediction markets follow.
+                Available now for US equities, digital assets, prediction
+                markets and tokenized instruments. Options and futures follow
+                in Q2 2027.
               </p>
               <p className="m-0">
                 <span className="font-semibold text-atlas-offwhite">Terms.</span>{" "}
