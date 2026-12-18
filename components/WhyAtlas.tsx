@@ -59,7 +59,7 @@ const diffs = [
   },
   {
     t: "Transparent, Unconflicted",
-    d: "Atlas is a pure technology provider: no prop trading desk, no internalization, no conflicts of interest. Agency-only execution aligned with your best outcome.",
+    d: "Atlas is a pure technology provider: no proprietary book, no venue rebates, no conflicts of interest. AtlasX and Atlas TCA are agency-only; Atlas DESK serves both agency and principal desks.",
   },
 ];
 

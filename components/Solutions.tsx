@@ -25,7 +25,7 @@ const items = [
   {
     icon: "🧭",
     title: "Traditional and Newer Markets",
-    desc: "Traditional markets: equities, options, and futures. Newer markets: digital assets (spot, options, perps), prediction markets, and tokenized instruments. Live today: US equities TCA, digital assets and tokenized instruments end to end, and prediction-market routing on Kalshi and Polymarket. One order and fill contract across all of them.",
+    desc: "Traditional markets: equities, options, and futures. Newer markets: digital assets (spot, options, perps), prediction markets, and tokenized instruments. Live today: US equities TCA, and digital assets, prediction markets (Kalshi and Polymarket) and tokenized instruments end to end. One order and fill contract across all of them.",
   },
   {
     icon: "🛡️",
