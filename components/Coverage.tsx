@@ -4,22 +4,22 @@ import { SectionLabel } from "./SectionLabel";
 
 type Cell = { v: string; live?: boolean };
 const L = (v = "Live"): Cell => ({ v, live: true });
-const Y = (v = "2027"): Cell => ({ v });
+const D = (v: string): Cell => ({ v });
 
 const ROWS: { group: string; rows: [string, Cell, Cell, Cell][] }[] = [
   {
     group: "Traditional markets",
     rows: [
-      ["US equities", Y(), Y(), L()],
-      ["Options and futures", Y(), Y(), Y()],
+      ["US equities", D("Q1 2027"), D("Q1 2027"), L()],
+      ["Options and futures", D("Q2 2027"), D("Q2 2027"), D("Q2 2027")],
     ],
   },
   {
     group: "Newer markets",
     rows: [
-      ["Digital assets: spot, perpetuals, options", L(), L(), L()],
+      ["Digital assets: spot, options, perps", L(), L(), L()],
+      ["Prediction markets", L(), L("Live on Kalshi and Polymarket"), L()],
       ["Tokenized instruments", L(), L(), L()],
-      ["Prediction markets", Y(), L("Live on Kalshi and Polymarket"), Y()],
     ],
   },
 ];
