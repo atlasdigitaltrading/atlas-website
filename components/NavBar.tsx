@@ -35,8 +35,8 @@ export function NavBar() {
       router.push("/news");
       return;
     }
-    if (id === "blog" && pathname.startsWith("/blog")) {
-      router.push("/blog");
+    if (id === "blog" && pathname.startsWith("/insights")) {
+      router.push("/insights");
       return;
     }
     if (isHome) {

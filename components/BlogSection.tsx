@@ -35,7 +35,7 @@ export function BlogSection({ latest }: Props) {
           {latest.map((post) => (
             <Link
               key={post.slug}
-              href={`/blog/${post.slug}`}
+              href={`/insights/${post.slug}`}
               className="group overflow-hidden rounded-[14px] border border-atlas-border bg-atlas-card no-underline transition-all hover:-translate-y-1 hover:border-[rgba(59,130,246,0.35)]"
             >
               <div className="flex h-[140px] items-center justify-center bg-gradient-to-br from-[rgba(59,130,246,0.12)] to-[rgba(167,139,250,0.08)]">
@@ -64,10 +64,10 @@ export function BlogSection({ latest }: Props) {
         </div>
         <div className="mt-10 text-center">
           <Link
-            href="/blog"
+            href="/insights"
             className="text-sm font-semibold text-atlas-accent no-underline hover:underline"
           >
-            View all posts →
+            All insights →
           </Link>
         </div>
       </div>

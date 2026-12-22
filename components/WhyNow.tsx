@@ -7,7 +7,7 @@ const ITEMS = [
   {
     date: "June 11, 2026",
     t: "Trade-through rule",
-    d: "The SEC proposed rescinding Rules 611 and 610(e) of Regulation NMS. Best execution becomes the main protection for client orders.",
+    d: "The SEC proposed rescinding Rules 611 and 610(e) of Regulation NMS, and voted to rescind them on December 18, effective mid-2027. Best execution becomes the main protection for client orders.",
   },
   {
     date: "September 17, 2026",

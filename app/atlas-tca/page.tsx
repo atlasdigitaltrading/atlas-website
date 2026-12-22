@@ -109,10 +109,10 @@ export default function AtlasTcaPage() {
             <div className="rounded-[14px] border border-atlas-border bg-atlas-card p-6">
               <p className="m-0 text-[14px] leading-relaxed text-atlas-offwhite">
                 Heads of trading we work with reached the same conclusion: the
-                gap is measurement. Regulation is moving the same way. If the
-                SEC rescinds the trade-through rule, each broker&rsquo;s own
-                best-execution evidence becomes the main protection for client
-                orders. The same stock now trades in more places and at more
+                gap is measurement. Regulation is moving the same way. Now that
+                the SEC has voted to rescind the trade-through rule, effective
+                mid-2027, each broker&rsquo;s own best-execution evidence
+                becomes the main protection for client orders. The same stock now trades in more places and at more
                 hours, and the firm that owns the flow should own the
                 scorecard.
               </p>
