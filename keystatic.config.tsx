@@ -56,6 +56,15 @@ export default config({
           label: "Read Time",
           defaultValue: "5 min read",
         }),
+        author: fields.text({
+          label: "Author line",
+          defaultValue: "Kiran Pingali, CFA, Founder and CEO",
+        }),
+        headerImage: fields.text({ label: "Header image path (optional, e.g. /insights/x.png)" }),
+        headerAlt: fields.text({ label: "Header image description (alt text)", multiline: true }),
+        ogImage: fields.text({ label: "Share image path, 1200x630 (optional, e.g. /og/og-insights-x.png)" }),
+        sourceUrl: fields.text({ label: "Original post URL (optional, e.g. the LinkedIn post)" }),
+        sourceLabel: fields.text({ label: "Original post link text", defaultValue: "Read the original post on LinkedIn" }),
         /* `document` → reader uses fromMarkdoc + deserializeFiles (DocumentRenderer format).
            `fields.markdoc` reader returns `{ node: raw AST }` only suited to the Prose editor. */
         content: fields.document({

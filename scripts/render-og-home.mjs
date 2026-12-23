@@ -9,7 +9,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = pathToFileURL(join(root, "scripts", "og-home.html")).href;
+// Optional: node scripts/render-og-home.mjs <out.png> <source.html> renders another card.
+const html = pathToFileURL(process.argv[3] ?? join(root, "scripts", "og-home.html")).href;
 const out = process.argv[2] ?? join(root, "public", "og", "og-home-v5.png");
 const chrome =
   process.env.CHROME_PATH ??

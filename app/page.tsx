@@ -5,6 +5,7 @@ import { EventBanner } from "@/components/EventBanner";
 import { Footer } from "@/components/Footer";
 import { HashScroll } from "@/components/HashScroll";
 import { Hero } from "@/components/Hero";
+import { FeaturedIn } from "@/components/FeaturedIn";
 import { IntelligenceTeaser } from "@/components/IntelligenceTeaser";
 import { NavBar } from "@/components/NavBar";
 import { NetworkSection } from "@/components/NetworkSection";
@@ -26,6 +27,7 @@ export default async function Home() {
       <NavBar />
       <div className="h-[68px]" aria-hidden />
       <Hero />
+      <FeaturedIn />
       <EventBanner />
       <WhyNow />
       <IntelligenceTeaser />

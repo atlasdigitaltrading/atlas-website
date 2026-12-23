@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
   const postEntries: MetadataRoute.Sitemap = posts.map(({ slug, entry }) => ({
-    url: `${BASE}/blog/${slug}`,
+    url: `${BASE}/insights/${slug}`,
     lastModified: new Date(entry.publishedDate as string),
     changeFrequency: "yearly",
     priority: 0.6,
@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/atlas-infrastructure`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/intelligence`, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE}/pro`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/insights`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/news`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     ...newsEntries,
