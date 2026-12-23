@@ -96,6 +96,12 @@ export function DemoForm() {
   // arrives tagged. Only fills an empty message; never overwrites typing.
   useEffect(() => {
     const apply = (ref: string | null) => {
+      if (ref === "best-execution") {
+        // From the /best-execution landing page (Sterling webinar follow-up).
+        setForm((f) => (f.message ? f : { ...f, message: "Best Execution demo. " }));
+        setProducts((prev) => (prev.includes("Atlas TCA (Standalone Measurement)") ? prev : [...prev, "Atlas TCA (Standalone Measurement)"]));
+        return;
+      }
       if (ref !== "scorecard") return;
       setForm((f) =>
         f.message
