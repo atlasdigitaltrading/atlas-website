@@ -12,31 +12,9 @@ const RECORDING = "https://sterlingtradingtech.wistia.com/s/hcx2asqph3uku4z";
 // webinar clip arrives; the section stays hidden while this is null.
 const CLIP: string | null = null;
 
-// Redacted TCA screenshots (client and counterparty names, IDs, dates and
-// totals removed; see scripts/redact/). Grouped under the brief's captions.
-const SHOTS: { caption: string; images: { src: string; alt: string; w: number; h: number }[] }[] = [
-  {
-    caption: "Cost of every order against arrival price and NBBO",
-    images: [
-      { src: "/best-execution/tca-headline.png", alt: "Atlas TCA results headline: orders, fills, notional, arrival slippage in basis points, fills benchmarked and fill rate. Figures redacted.", w: 1628, h: 261 },
-      { src: "/best-execution/tca-orders.png", alt: "Order-level TCA table: each order's arrival price, slippage split into spread, impact and timing, and comparison with day VWAP and the close.", w: 1432, h: 339 },
-    ],
-  },
-  {
-    caption: "Venue and route comparison",
-    images: [
-      { src: "/best-execution/tca-venues-routes.png", alt: "Venue and route tables: fills and weighted effective spread by executing venue, and orders and weighted arrival slippage by route. Counterparty names replaced with Wholesaler A to D.", w: 1460, h: 523 },
-      { src: "/best-execution/tca-wholesaler-handling.png", alt: "Chart of how each wholesaler handled the flow: share internalized, routed to lit exchanges or routed elsewhere.", w: 1472, h: 338 },
-      { src: "/best-execution/tca-distributions.png", alt: "Distributions of price improvement by counterparty and effective spread by counterparty in basis points.", w: 1469, h: 560 },
-    ],
-  },
-  {
-    caption: "Markouts after the fill",
-    images: [
-      { src: "/best-execution/tca-fills.png", alt: "Fill-level TCA table: effective spread, price versus the touch, and markouts at 1 second, 10 seconds and 60 seconds after each fill.", w: 1430, h: 472 },
-    ],
-  },
-];
+// Screenshots for "What the analysis shows". The section stays hidden while
+// this list is empty.
+const SHOTS: { caption: string; images: { src: string; alt: string; w: number; h: number }[] }[] = [];
 
 const description =
   "On December 18 the SEC voted to rescind Rule 611, the trade-through rule.";
@@ -102,6 +80,7 @@ export default function BestExecutionPage() {
           </div>
         </section>
 
+        {SHOTS.length > 0 ? (
         <section
           className="border-t border-atlas-border px-[clamp(16px,4vw,56px)] py-16"
           style={{ background: "linear-gradient(180deg, #0f0f12 0%, #09090b 100%)" }}
@@ -143,6 +122,7 @@ export default function BestExecutionPage() {
             </div>
           </div>
         </section>
+        ) : null}
 
         {CLIP ? (
           <section className="px-[clamp(16px,4vw,56px)] py-16">
