@@ -2,8 +2,9 @@ import Link from "next/link";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 
-// Landing page linked from Sterling Trading Tech's second post-webinar email
-// (Jan 2027). Reached by direct link only: not in the nav or the sitemap.
+// Landing page linked from Sterling Trading Tech's second post-webinar email.
+// Not in the main nav. Linked from /insights (webinar item), the Rule 611
+// article, the homepage Why Now card, the Atlas TCA page and the sitemap.
 // Copy is fixed by the brief; do not add copy beyond it.
 
 const RECORDING = "https://sterlingtradingtech.wistia.com/s/hcx2asqph3uku4z";
@@ -14,7 +15,41 @@ const CLIP: string | null = null;
 
 // Screenshots for "What the analysis shows". The section stays hidden while
 // this list is empty.
-const SHOTS: { caption: string; images: { src: string; alt: string; w: number; h: number }[] }[] = [];
+const SAMPLE = "Sample data, for illustration.";
+const SHOTS: { caption: string; note: string; images: { src: string; alt: string; w: number; h: number }[] }[] = [
+  {
+    caption: "Cost of every order against arrival price and NBBO",
+    note: SAMPLE,
+    images: [
+      { src: "/best-execution/sample-headline.png", alt: "Atlas TCA headline for a sample book: orders, fills, notional, arrival slippage in basis points, fills benchmarked and fill rate.", w: 2648, h: 322 },
+      { src: "/best-execution/sample-orders.png", alt: "Order-level TCA table: each order's arrival price, slippage split into spread, impact and timing, and comparison with day VWAP and the close.", w: 2457, h: 1644 },
+    ],
+  },
+  {
+    caption: "Venue and route comparison",
+    note: SAMPLE,
+    images: [
+      { src: "/best-execution/sample-venues-routes.png", alt: "Venue and route tables: fills, notional and weighted effective spread by executing venue, and orders and weighted arrival slippage by route, with counterparties shown as Wholesaler A to D.", w: 2648, h: 1350 },
+      { src: "/best-execution/sample-wholesaler-handling.png", alt: "Chart of how each wholesaler handled the flow: share internalized, routed to lit exchanges or routed elsewhere.", w: 2648, h: 604 },
+    ],
+  },
+  {
+    caption: "Markouts after the fill",
+    note: SAMPLE,
+    images: [
+      { src: "/best-execution/sample-fills.png", alt: "Fill-level TCA table: effective spread, price versus the touch, and markouts at 1 second, 10 seconds and 60 seconds after each fill.", w: 2311, h: 1646 },
+    ],
+  },
+  {
+    caption: "The same engine on digital assets",
+    note: "Live orders on AtlasX, at test sizes.",
+    images: [
+      { src: "/best-execution/atlasx-predicted-realized.png", alt: "AtlasX predicted versus realized implementation shortfall for each order, with the residual.", w: 1612, h: 416 },
+      { src: "/best-execution/atlasx-strategies.png", alt: "AtlasX results by execution strategy: slippage, maker share, markouts and fill rate for TWAP, VWAP, IS, SOR and other strategies.", w: 1140, h: 285 },
+      { src: "/best-execution/atlasx-venues.png", alt: "AtlasX results by venue: slippage, maker share and markouts on Kraken and Coinbase.", w: 1100, h: 113 },
+    ],
+  },
+];
 
 const description =
   "On December 18 the SEC voted to rescind Rule 611, the trade-through rule.";
@@ -95,6 +130,7 @@ export default function BestExecutionPage() {
                   <figcaption className="font-display mb-4 text-[17px] font-bold text-atlas-offwhite">
                     <span className="mr-2 text-atlas-accent">{i + 1}.</span>
                     {g.caption}
+                    <span className="mt-1 block text-[13px] font-normal text-atlas-gray">{g.note}</span>
                   </figcaption>
                   <div className="flex flex-col gap-4">
                     {g.images.map((im) => (

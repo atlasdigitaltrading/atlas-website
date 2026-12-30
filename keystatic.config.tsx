@@ -64,6 +64,8 @@ export default config({
         headerAlt: fields.text({ label: "Header image description (alt text)", multiline: true }),
         ogImage: fields.text({ label: "Share image path, 1200x630 (optional, e.g. /og/og-insights-x.png)" }),
         sourceUrl: fields.text({ label: "Original post URL (optional, e.g. the LinkedIn post)" }),
+        relatedHref: fields.text({ label: "Related page link (optional, internal path)" }),
+        relatedLabel: fields.text({ label: "Related page link text" }),
         sourceLabel: fields.text({ label: "Original post link text", defaultValue: "Read the original post on LinkedIn" }),
         /* `document` → reader uses fromMarkdoc + deserializeFiles (DocumentRenderer format).
            `fields.markdoc` reader returns `{ node: raw AST }` only suited to the Prose editor. */

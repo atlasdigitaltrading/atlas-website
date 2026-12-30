@@ -124,6 +124,13 @@ export default async function BlogPostPage(props: Props) {
             </a>
           </p>
         ) : null}
+        {post.relatedHref ? (
+          <p className="mt-3 text-[15px]">
+            <Link href={post.relatedHref} className="font-semibold text-atlas-accent no-underline hover:underline">
+              {post.relatedLabel || "Read more"} →
+            </Link>
+          </p>
+        ) : null}
 
         {/* Call to action, same on every article */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-atlas-border bg-atlas-card px-6 py-5">
