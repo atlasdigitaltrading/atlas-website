@@ -26,8 +26,8 @@ export const EXTERNAL_INSIGHTS: ExternalInsight[] = [
     title: "The Great Market Shift: What's Next for Trading in 2027",
     summary:
       "Kiran Pingali joined Mike Baradas and Keith Cacciola of Sterling Trading Tech on 23-hour trading, tokenized securities venues and what happens to best execution if Rule 611 goes.",
-    href: "https://sterlingtradingtech.wistia.com/s/hcx2asqph3uku4z",
-    cta: "Watch the recording",
+    href: "/best-execution",
+    cta: "See the analysis and the recording",
   },
 ];
 

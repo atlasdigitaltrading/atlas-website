@@ -191,6 +191,12 @@ export default function AtlasTcaPage() {
             >
               Read the US equities TCA announcement →
             </Link>
+            <Link
+              href="/best-execution"
+              className="mt-2 block text-[13px] font-semibold text-atlas-accent no-underline hover:underline"
+            >
+              See the analysis from our Sterling webinar →
+            </Link>
           </section>
 
           {/* execution quality scorecard */}

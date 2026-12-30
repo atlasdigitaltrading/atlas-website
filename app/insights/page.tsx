@@ -79,7 +79,7 @@ export default async function InsightsPage() {
                 <span>{formatLongDate(it.date)}</span>
                 {it.readTime ? <span>{it.readTime}</span> : null}
               </div>
-              {it.external ? (
+              {it.href.startsWith("http") ? (
                 <a href={it.href} target="_blank" rel="noopener noreferrer" className="group block no-underline">
                   <h2 className="font-display text-xl font-bold text-atlas-white group-hover:text-atlas-accent">{it.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-atlas-gray">{it.summary}</p>

@@ -1,13 +1,15 @@
+import Link from "next/link";
 import { SectionHeading } from "./SectionHeading";
 import { SectionLabel } from "./SectionLabel";
 
 // The four 2026 changes behind the company's timing. Permanent, so the
 // argument does not disappear with any one event.
-const ITEMS = [
+const ITEMS: { date: string; t: string; d: string; link?: { href: string; label: string } }[] = [
   {
     date: "June 11, 2026",
     t: "Trade-through rule",
     d: "The SEC proposed rescinding Rules 611 and 610(e) of Regulation NMS, and voted to rescind them on December 18, effective mid-2027. Best execution becomes the main protection for client orders.",
+    link: { href: "/best-execution", label: "What it means for best execution" },
   },
   {
     date: "September 17, 2026",
@@ -48,6 +50,11 @@ export function WhyNow() {
               <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-atlas-accent">{i.date}</div>
               <h3 className="font-display m-0 mb-2 text-[17px] font-bold text-atlas-white">{i.t}</h3>
               <p className="m-0 text-[13px] leading-relaxed text-atlas-gray">{i.d}</p>
+              {i.link ? (
+                <Link href={i.link.href} className="mt-3 inline-block text-[13px] font-semibold text-atlas-accent no-underline hover:underline">
+                  {i.link.label} →
+                </Link>
+              ) : null}
             </div>
           ))}
         </div>
